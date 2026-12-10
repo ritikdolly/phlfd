@@ -8,6 +8,7 @@ import {
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import CartDrawer from './CartDrawer';
+import ThemeSwitcher from './ThemeSwitcher';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -88,17 +89,24 @@ export default function Navbar() {
         ref={navRef}
         className="fixed top-0 left-0 right-0 z-[500] transition-all duration-500"
         style={{
-          background: scrolled ? 'rgba(10,8,4,0.96)' : 'transparent',
+          background: scrolled ? 'var(--nav-scrolled)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(46,42,30,0.8)' : 'none',
+          borderBottom: scrolled ? '1px solid var(--border-color)' : 'none',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-18 py-4">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-9 h-9 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37] shadow-lg shadow-[#d4af37]/10 group-hover:border-[#d4af37] transition-all">
-                <Flame className="w-5 h-5 fill-[#d4af37]/20" />
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg transition-all border"
+                style={{
+                  background: 'var(--glass-accent-bg)',
+                  borderColor: 'var(--glass-accent-border)',
+                  color: 'var(--accent-primary)',
+                }}
+              >
+                <Flame className="w-5 h-5 fill-current opacity-80" />
               </div>
               <div>
                 <div
@@ -107,7 +115,7 @@ export default function Navbar() {
                 >
                   SAVORIA
                 </div>
-                <div className="text-[0.6rem] tracking-[0.2em] text-[#7a6b4e] uppercase leading-none">
+                <div className="text-[0.6rem] tracking-[0.2em] uppercase leading-none" style={{ color: 'var(--text-muted)' }}>
                   Fine Indian Dining
                 </div>
               </div>
@@ -122,9 +130,10 @@ export default function Navbar() {
                   end={to === '/'}
                   className={({ isActive }) =>
                     `animated-underline text-sm font-medium tracking-wide transition-colors duration-200 ${
-                      isActive ? 'text-[#c9933a]' : 'text-[#f8f0e3]/80 hover:text-[#c9933a]'
+                      isActive ? 'text-[var(--accent-primary)]' : 'opacity-85 hover:text-[var(--accent-primary)]'
                     }`
                   }
+                  style={{ color: undefined }}
                 >
                   {label}
                 </NavLink>
@@ -183,17 +192,24 @@ export default function Navbar() {
 
             {/* Right Icons */}
             <div className="flex items-center gap-3">
+              {/* Compact Theme Switcher */}
+              <ThemeSwitcher compact />
+
               {/* Cart */}
               <button
                 onClick={() => setCartOpen(true)}
                 className="relative p-2.5 rounded-full glass-gold transition-all hover:scale-105"
                 aria-label="Open cart"
               >
-                <ShoppingCart size={18} className="text-[#c9933a]" />
+                <ShoppingCart size={18} style={{ color: 'var(--accent-primary)' }} />
                 {itemCount > 0 && (
                   <span
                     ref={cartBadgeRef}
-                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-[0.65rem] font-bold flex items-center justify-center bg-[#d4af37] text-black"
+                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-[0.65rem] font-bold flex items-center justify-center"
+                    style={{
+                      background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+                      color: 'var(--btn-text)',
+                    }}
                   >
                     {itemCount > 9 ? '9+' : itemCount}
                   </span>

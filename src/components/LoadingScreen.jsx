@@ -59,8 +59,16 @@ export default function LoadingScreen({ onComplete }) {
       <div className="relative z-10 flex flex-col items-center gap-6">
         {/* Logo */}
         <div ref={logoRef}>
-          <div className="w-20 h-20 rounded-3xl bg-[#d4af37]/15 border-2 border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] shadow-[0_0_50px_rgba(201,147,58,0.4)] mb-2">
-            <Flame className="w-10 h-10 fill-[#d4af37]/30" />
+          <div
+            className="w-20 h-20 rounded-3xl border-2 flex items-center justify-center mb-2"
+            style={{
+              background: 'var(--glass-accent-bg)',
+              borderColor: 'var(--glass-accent-border)',
+              color: 'var(--accent-primary)',
+              boxShadow: '0 0 50px var(--glow-color)',
+            }}
+          >
+            <Flame className="w-10 h-10 fill-current opacity-80" />
           </div>
         </div>
 
@@ -78,11 +86,11 @@ export default function LoadingScreen({ onComplete }) {
         </div>
 
         {/* Progress bar */}
-        <div className="w-48 h-[1px] bg-[#2e2a1e] mt-4 overflow-hidden">
+        <div className="w-48 h-[2px] mt-4 overflow-hidden rounded-full" style={{ background: 'var(--border-color)' }}>
           <div
             ref={barRef}
             className="h-full"
-            style={{ background: 'linear-gradient(90deg, #c9933a, #e8b96a)' }}
+            style={{ background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))' }}
           />
         </div>
       </div>

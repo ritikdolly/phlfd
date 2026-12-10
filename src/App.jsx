@@ -5,11 +5,14 @@ import { UtensilsCrossed } from 'lucide-react';
 import { CartProvider } from './contexts/CartContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { RealTimeProvider } from './contexts/RealTimeContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import LoadingScreen from './components/LoadingScreen';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import InteractiveCursor from './components/InteractiveCursor';
+import ThemeSwitcher from './components/ThemeSwitcher';
 
 import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
@@ -42,11 +45,12 @@ function Layout({ children }) {
   }, [location.pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen" style={{ background: '#0a0804' }}>
+    <div className="flex flex-col min-h-screen" style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
       {!isAuthPage && <ScrollProgress />}
       {!isAuthPage && <Navbar />}
       <main className="flex-1">{children}</main>
       {!isAuthPage && <Footer />}
+      {!isAuthPage && <ThemeSwitcher />}
     </div>
   );
 }
@@ -77,6 +81,7 @@ function AppContent() {
 
   return (
     <>
+      <InteractiveCursor />
       {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
       {!loading && (
         <Layout>
@@ -143,13 +148,13 @@ function AppContent() {
         position="top-right"
         toastOptions={{
           style: {
-            background: '#16120a',
-            color: '#f8f0e3',
-            border: '1px solid rgba(212,175,55,0.3)',
+            background: 'var(--bg-card)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--glass-accent-border)',
             borderRadius: '16px',
             fontSize: '13px',
             padding: '12px 18px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.8)',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.45)',
           },
         }}
       />
@@ -160,13 +165,15 @@ function AppContent() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <RealTimeProvider>
-          <CartProvider>
-            <AppContent />
-          </CartProvider>
-        </RealTimeProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <RealTimeProvider>
+            <CartProvider>
+              <AppContent />
+            </CartProvider>
+          </RealTimeProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

@@ -25,12 +25,12 @@ const FOOTER_LINKS = {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ background: '#080605', borderTop: '1px solid #2e2a1e' }}>
+    <footer className="relative overflow-hidden" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)' }}>
       {/* Background gradient */}
       <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-10"
-          style={{ background: 'radial-gradient(ellipse, #c9933a, transparent)' }}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-15"
+          style={{ background: 'radial-gradient(ellipse, var(--accent-primary), transparent)' }}
         />
       </div>
 

@@ -47,8 +47,8 @@ export default function CartDrawer({ open, onClose }) {
         ref={drawerRef}
         className="fixed right-0 top-0 h-full w-full max-w-md z-[950] flex flex-col"
         style={{
-          background: '#111008',
-          borderLeft: '1px solid #2e2a1e',
+          background: 'var(--bg-secondary)',
+          borderLeft: '1px solid var(--border-color)',
           transform: 'translateX(100%)',
         }}
       >
